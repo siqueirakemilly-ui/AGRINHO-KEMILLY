@@ -1,0 +1,283 @@
+/* style.css */
+
+/* -------------------------------------------------------------------------- */
+/* 1. VARIÁVEIS E CONFIGURAÇÕES BASE                                          */
+/* -------------------------------------------------------------------------- */
+:root {
+    --primary-color: #1b4d3e;       /* Verde Floresta Profundo (Sustentabilidade/Campo) */
+    --primary-light: #2c6e59;
+    --accent-color: #c5a059;        /* Dourado Trigo/Inovação */
+    --text-dark: #222222;           /* Alta legibilidade */
+    --text-light: #666666;
+    --background-white: #ffffff;
+    --background-alt: #f4f7f5;      /* Fundo suave esverdeado/cinza */
+    --radius-large: 16px;
+    --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Configuração de Fonte Base Fluida */
+    --base-font-size: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: var(--base-font-size);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--background-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utilitários de Grid e Container */
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 4rem);
+}
+
+.section-padding {
+    padding: clamp(3.5rem, 8vw, 7rem) 0;
+}
+
+.background-alt {
+    background-color: var(--background-alt);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. ACESSIBILIDADE                                                          */
+/* -------------------------------------------------------------------------- */
+.accessibility-bar {
+    background-color: #111;
+    color: #fff;
+    padding: 8px 0;
+    font-size: 0.85rem;
+}
+
+.accessibility-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accessibility-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.accessibility-buttons button {
+    background: #222;
+    border: 1px solid #44;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.85rem;
+}
+
+.accessibility-buttons button:hover {
+    background: #333;
+    border-color: var(--accent-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. COMPONENTES DE DESIGN (CLEAN & BOLD)                                     */
+/* -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s var(--transition-smooth);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--background-white);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2.25rem);
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 1rem;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-header h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--primary-color);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. HEADER E NAVEGAÇÃO                                                      */
+/* -------------------------------------------------------------------------- */
+.main-header {
+    background-color: var(--background-white);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+@media (max-width: 992px) {
+    .main-nav, .header-container .btn {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. HERO SECTION                                                            */
+/* -------------------------------------------------------------------------- */
+.hero-section {
+    padding: clamp(3rem, 8vw, 6rem) 0;
+    background: linear-gradient(135deg, #f0f5f2 0%, #e4ede8 100%);
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--primary-color);
+    line-height: 1.15;
+    font-weight: 700;
+    margin: 1rem 0 1.5rem;
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+}
+
+.badge {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    height: clamp(300px, 45vw, 500px);
+    background: linear-gradient(45deg, var(--primary-color), var(--primary-light));
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-premium);
+    position: relative;
+}
+
+/* Elemento abstrato representando agricultura de precisão e campo */
+.hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height:
